@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Zephyr OS — Критическая ошибка</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        html, body {
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+        }
+
+        body {
+            background: #0000aa;
+            color: #fff;
+            font-family: "Lucida Console", "Courier New", monospace;
+            font-size: 14px;
+            line-height: 1.5;
+            padding: 60px 80px;
+            cursor: none;
+            user-select: none;
+        }
+
+        .bsod-content {
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .bsod-title {
+            background: #aaa;
+            color: #0000aa;
+            padding: 4px 10px;
+            display: inline-block;
+            margin-bottom: 20px;
+            font-weight: bold;
+        }
+
+        .bsod-text p {
+            margin-bottom: 12px;
+        }
+
+        .bsod-dump {
+            margin-top: 30px;
+            text-align: center;
+            font-weight: bold;
+            color: #fff;
+        }
+
+        .bsod-hint {
+            margin-top: 20px;
+            text-align: center;
+            color: #aaa;
+            font-style: italic;
+            animation: blink 1.2s infinite;
+        }
+
+        @keyframes blink {
+            0%, 50%   { opacity: 1; }
+            51%, 100% { opacity: 0.3; }
+        }
+
+        .bsod-scanlines {
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            background: repeating-linear-gradient(
+                0deg,
+                rgba(0, 0, 0, 0.15) 0px,
+                rgba(0, 0, 0, 0.15) 1px,
+                transparent 1px,
+                transparent 3px
+            );
+            z-index: 1;
+        }
+    </style>
+</head>
+<body>
+
+<div class="bsod-scanlines"></div>
+
+<div class="bsod-content">
+    <div class="bsod-title">A problem has been detected and Windows has been shut down to prevent damage to your computer.</div>
+    <div class="bsod-text">
+        <p>ZEPHYR_SYSTEM_EXCEPTION</p>
+        <p>If this is the first time you've seen this Stop error screen, restart your computer. If this screen appears again, follow these steps:</p>
+        <p>Check to make sure any new hardware or software is properly installed. If this is a new installation, ask your hardware or software manufacturer for any Windows updates you might need.</p>
+        <p>If problems continue, disable or remove any newly installed hardware or software. Disable BIOS memory options such as caching or shadowing. If you need to use Safe Mode to remove or disable components, restart your computer, press F8 to select Advanced Startup Options, and then select Safe Mode.</p>
+        <p>Technical information:</p>
+        <p>*** STOP: 0x000000Z3 (0xDEADBEEF, 0xZEPHYR01, 0x00000000, 0x00000000)</p>
+        <p>*** zephyr.sys - Address 0xZ3PHYR base at 0xB4SS, DateStamp 2026</p>
+    </div>
+
+    <div class="bsod-dump" id="dump">Dumping physical memory to disk: 0%</div>
+    <div class="bsod-hint">Нажми любую клавишу или кликни, чтобы перезагрузиться...</div>
+</div>
+
+<!-- Звук BSOD -->
+<audio id="bsodSound" src="assets/bsod.mp3" preload="auto"></audio>
+
+<script>
+    var reloading = false;
+    var shownAt = Date.now();
+    var soundPlayed = false;
+
+    // === Проигрываем звук BSOD сразу при загрузке ===
+    var bsodSound = document.getElementById('bsodSound');
+
+    // Попытка №1: сразу
+    function tryPlayBsodSound() {
+        if (soundPlayed) return;
+        try {
+            bsodSound.volume = 0.7;
+            bsodSound.currentTime = 0;
+            var p = bsodSound.play();
+            if (p !== undefined) {
+                p.then(function() {
+                    soundPlayed = true;
+                }).catch(function() {
+                    // Автоплей заблокирован — попробуем после первого действия юзера
+                });
+            }
+        } catch (e) {}
+    }
+    tryPlayBsodSound();
+
+    // Попытка №2: при первом взаимодействии (если автоплей заблокирован)
+    document.addEventListener('click', function() {
+        if (!soundPlayed) tryPlayBsodSound();
+    }, { once: true });
+    document.addEventListener('keydown', function() {
+        if (!soundPlayed) tryPlayBsodSound();
+    }, { once: true });
+
+    // === Возврат на главную ===
+    function goBack() {
+        if (reloading) return;
+        // Игнорируем первые 800 мс, чтобы BSOD не закрылся мгновенно
+        if (Date.now() - shownAt < 800) return;
+        reloading = true;
+        window.location.href = 'index.php';
+    }
+
+    // Прогресс "дамп памяти"
+    var p = 0;
+    var dump = document.getElementById('dump');
+    var iv = setInterval(function() {
+        p += Math.floor(Math.random() * 5) + 1;
+        if (p > 100) {
+            p = 100;
+            clearInterval(iv);
+            dump.textContent = 'Dumping physical memory to disk: 100%';
+            return;
+        }
+        dump.textContent = 'Dumping physical memory to disk: ' + p + '%';
+    }, 120);
+
+    document.addEventListener('click', goBack);
+    document.addEventListener('keydown', function(e) {
+        e.preventDefault();
+        goBack();
+    });
+    document.addEventListener('touchstart', goBack);
+</script>
+
+</body>
+</html>

@@ -1,0 +1,17 @@
+{
+  "commands": {
+    "help": {
+      "desc": "Показать список команд",
+      "output": "Доступные команды:\n  help      — этот список\n  about     — о ZephyrOS\n  whoami    — кто ты\n  bsod      — синий экран\n  clear     — очистить экран\n  version   — версия системы"
+    },
+    "about": {
+      "output": "ZephyrOS v1.2 — персональная система Zephyr'а."
+    },
+    "whoami": {
+      "output": "guest@zephyros — просто гость, который слушает хорошую музыку"
+    },
+    "version": {
+      "output": "ZephyrOS v1.2\nKernel: zephyr-core 2.6.32\nBuild: 2026.10"
+    }
+  }
+}

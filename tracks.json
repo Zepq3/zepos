@@ -1,0 +1,40 @@
+{
+  "folders": [
+    {
+      "name": "mindache",
+      "title": "mindache",
+      "tracks": [
+        { "title": "mindache — только не уходи", "file": "music/mindache/только не уходи.mp3" },
+        { "title": "mindache — full chaos", "file": "music/mindache/full chaos.mp3" },
+        { "title": "mindache — спасение", "file": "music/mindache/спасение.mp3" },
+        { "title": "mindache — мне не хватает тебя", "file": "music/mindache/мне не хватает тебя.mp3" },
+        { "title": "mindache — без меня", "file": "music/mindache/без меня.mp3" },
+        { "title": "mindache — реинкарнация", "file": "music/mindache/реинкарнация.mp3" },
+        { "title": "mindache — слезы", "file": "music/mindache/слезы.mp3" }
+      ]
+    },
+    {
+      "name": "zepq3",
+      "title": "zepq3",
+      "tracks": [
+        { "title": "zepq3 — ", "file": "music/zepq3/track1.mp3" },
+        { "title": "zepq3 — track 2", "file": "music/zepq3/track2.mp3" }
+      ]
+    },
+    {
+      "name": "get-the-clown",
+      "title": "get the clown",
+      "tracks": [
+        { "title": "get the clown — track 1", "file": "music/get-the-clown/track1.mp3" }
+      ]
+    },
+    {
+      "name": "demos",
+      "title": "демки",
+      "tracks": [
+        { "title": "demo 1", "file": "music/demos/demo1.mp3" },
+        { "title": "demo 2", "file": "music/demos/demo2.mp3" }
+      ]
+    }
+  ]
+}
